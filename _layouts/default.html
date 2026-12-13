@@ -3,79 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="theme-color" content="#0b1120">
 
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <!-- Title, description, canonical, Open Graph and JSON-LD come from jekyll-seo-tag -->
+  {% seo %}
 
-  <!-- Fonts -->
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
-  <!-- SEO (jekyll-seo-tag) -->
-  {% seo %}
-
-  <!-- Analytics placeholder — uncomment and replace src to add Plausible or Fathom -->
+  <!-- Analytics placeholder: uncomment and replace src to add Plausible or Fathom -->
   <!-- <script defer data-domain="michaelmaben.com" src="https://plausible.io/js/script.js"></script> -->
 </head>
 <body>
 
-<header>
-  <nav>
-    <a href="{{ '/' | relative_url }}" class="nav-logo">Michael Maben</a>
-    <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>Blog</a></li>
-      <li><a href="{{ '/work/' | relative_url }}" {% if page.url contains '/work' %}class="active"{% endif %}>Detection Work</a></li>
-      <li><a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>About</a></li>
-      <li><a href="https://linkedin.com/in/michaelmaben" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a href="{{ '/' | relative_url }}" class="nav-logo"><span class="nav-logo-mark">MM</span>Michael Maben</a>
+    <ul class="nav-links">
+      <li><a href="{{ '/#project' | relative_url }}">Project</a></li>
+      <li><a href="{{ '/#background' | relative_url }}">Background</a></li>
+      <li><a href="{{ '/#credentials' | relative_url }}">Credentials</a></li>
+      <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
     </ul>
+    <a class="nav-cta" href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
   {{ content }}
 </main>
 
-<footer>
-  <div class="footer-links">
-    <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    <a href="{{ '/work/' | relative_url }}">Detection Work</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
-    <a href="https://linkedin.com/in/michaelmaben" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/mabenml" target="_blank" rel="noopener">GitHub</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ site.time | date: "%Y" }} Michael Maben</p>
+    <div class="footer-links">
+      <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ site.author.detection_rules }}" target="_blank" rel="noopener">Detection Rules</a>
+      <a href="{{ site.author.photography }}" target="_blank" rel="noopener">Photography</a>
+    </div>
   </div>
-  <p>© {{ site.time | date: "%Y" }} Michael Maben · Detection Engineer · michaelmaben.com</p>
 </footer>
-
-<script>
-  // Mobile nav toggle
-  document.getElementById('navToggle').addEventListener('click', function () {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-</script>
-
-{% if page.layout == 'post' %}
-<!-- highlight.js for enhanced syntax highlighting (SPL, PowerShell, Sigma) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-<script>
-  // Register a minimal SPL alias using the 'sql' grammar as a base
-  hljs.registerAliases(['spl', 'splunk'], { languageName: 'sql' });
-  document.querySelectorAll('pre code').forEach(function(block) {
-    hljs.highlightElement(block);
-  });
-</script>
-{% endif %}
 
 </body>
 </html>

@@ -1,50 +1,33 @@
 title: Michael Maben
-description: Detection Engineer | Security Operations | Cleared Professional
+tagline: Detection Engineer
+description: Detection engineer and Marine Corps veteran protecting national critical infrastructure. Builds Splunk and Microsoft Defender XDR detections mapped to MITRE ATT&CK.
 url: "https://michaelmaben.com"
 baseurl: ""
+lang: en_US
 
 author:
   name: Michael Maben
-  email: ""
-  linkedin: "https://linkedin.com/in/michaelmaben"
+  linkedin: "https://www.linkedin.com/in/michaelmaben"
   github: "https://github.com/mabenml"
+  detection_rules: "https://github.com/mabenml/detection-rules"
+  photography: "https://maben.photography"
 
-# Build
-markdown: kramdown
-highlighter: rouge
-permalink: /blog/:year/:month/:day/:title/
+# jekyll-seo-tag: tells search engines these profiles belong to the same person
+social:
+  name: Michael Maben
+  links:
+    - "https://www.linkedin.com/in/michaelmaben"
+    - "https://github.com/mabenml"
 
-kramdown:
-  input: GFM
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    css_class: "highlight"
-
-# Collections
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-redirect-from
+  - jekyll-sitemap
 
-# Exclude from build
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - node_modules
   - vendor
-
-# Pagination (optional future use)
-# paginate: 10
-# paginate_path: "/blog/page:num/"
-
-defaults:
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-  - scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "page"
+  - Detections

@@ -1,94 +1,190 @@
 ---
 layout: default
-title: Home
-description: Detection engineer with 5+ years in federal and commercial SOC environments. Building Splunk detection content mapped to MITRE ATT&CK.
+description: Detection engineer and Marine Corps veteran protecting national critical infrastructure. Builds Splunk and Microsoft Defender XDR detections mapped to MITRE ATT&CK.
+redirect_from:
+  - /about/
+  - /work/
+  - /blog/
+  - /blog/2026/04/27/welcome-to-the-blog/
 ---
+{% assign repo = site.author.detection_rules %}
 
 <!-- ─── Hero ──────────────────────────────────────────────────── -->
 <section class="hero">
   <div class="container">
-    <p class="hero-eyebrow">// detection engineer</p>
+    <p class="eyebrow">Detection Engineer · Security Operations</p>
     <h1>Michael Maben</h1>
-    <p class="hero-title">Detection Engineer · Security Operations · Cleared Professional</p>
-    <p class="hero-value">
-      Building detection content that finds real threats — 200+ Splunk correlation searches,
-      MITRE ATT&CK aligned, across federal and commercial environments.
+    <p class="hero-lede">
+      I build detection content that finds real threats: Splunk and Microsoft Defender XDR
+      detections mapped to MITRE ATT&amp;CK, tuned for production, and documented so the next analyst can act on them.
+      Today I help defend national critical infrastructure as a cleared federal contractor.
+    </p>
+
+    <div class="cta-group">
+      <a href="{{ repo }}" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        View Detection Rules
+      </a>
+      <a href="{{ site.author.linkedin }}" class="btn btn-outline" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        Connect on LinkedIn
+      </a>
+    </div>
+
+    <ul class="hero-facts" aria-label="At a glance">
+      <li><span class="fact-label">Focus</span>Detection engineering</li>
+      <li><span class="fact-label">Platforms</span>Splunk · Defender XDR · Sentinel</li>
+      <li><span class="fact-label">Clearance</span>Active federal clearance</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─── Featured Project ──────────────────────────────────────── -->
+<section id="project">
+  <div class="container">
+    <p class="section-label">Featured project</p>
+
+    <article class="project-card">
+      <div class="project-head">
+        <div>
+          <h2><a href="{{ repo }}" target="_blank" rel="noopener">detection-rules</a></h2>
+          <p class="project-path">github.com/mabenml/detection-rules</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="{{ repo }}" target="_blank" rel="noopener">Open on GitHub ↗</a>
+      </div>
+
+      <p class="project-summary">
+        A public portfolio of detection engineering content for Splunk (SPL) and Microsoft Defender XDR (KQL),
+        sanitized from real-world deployment. Every query ships with its MITRE ATT&amp;CK mapping,
+        data source requirements, tuning notes and response steps.
+      </p>
+
+      <div class="project-grid">
+        <div class="project-item">
+          <h3>Scheduled detections</h3>
+          <p>Correlation searches organized by ATT&amp;CK tactic, each with a machine-readable YAML rule and a human-readable README.</p>
+        </div>
+        <div class="project-item">
+          <h3>CVE detection packs</h3>
+          <p>Multi-query coverage for a single vulnerability across both platforms, such as ToolShell (SharePoint), React2Shell (Next.js) and MongoBleed.</p>
+        </div>
+        <div class="project-item">
+          <h3>Threat hunts</h3>
+          <p>Manual hunting queries for post-alert investigation and IOC retro-hunts in Splunk, Defender Advanced Hunting and Sentinel.</p>
+        </div>
+        <div class="project-item">
+          <h3>Exposure searches</h3>
+          <p>Vulnerability-management queries that scope which assets are vulnerable or internet-exposed when a new CVE drops.</p>
+        </div>
+      </div>
+
+      <ul class="tag-list" aria-label="Technologies">
+        <li>Splunk SPL</li>
+        <li>KQL</li>
+        <li>Defender XDR</li>
+        <li>Microsoft Sentinel</li>
+        <li>MITRE ATT&amp;CK</li>
+        <li>Sysmon</li>
+        <li>YAML detection-as-code</li>
+      </ul>
+    </article>
+
+    <blockquote class="philosophy">
+      <p>
+        Start from adversary behavior, work backward to the telemetry that captures it, write the search,
+        then tune aggressively. A detection that fires constantly and gets ignored is worse than no detection at all.
+      </p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ─── Background ────────────────────────────────────────────── -->
+<section id="background">
+  <div class="container">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">The path here</h2>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <p class="path-step">Now</p>
+        <h3>National critical infrastructure</h3>
+        <p>Detection engineering and security operations as a federal contractor holding an active security clearance, defending systems the public depends on.</p>
+      </div>
+      <div class="path-card">
+        <p class="path-step">Before</p>
+        <h3>Commercial MSSP</h3>
+        <p>Security analysis, SIEM operations and penetration testing for clients in heavily regulated industries.</p>
+      </div>
+      <div class="path-card">
+        <p class="path-step">Where it started</p>
+        <h3>U.S. Marine Corps</h3>
+        <p>Military Police supervisor and 911 dispatcher: managing incidents under pressure, communicating clearly and documenting everything.</p>
+      </div>
+    </div>
+
+    <p class="linkedin-note">
+      Roles, dates and details are on <a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─── Credentials & Community ───────────────────────────────── -->
+<section id="credentials">
+  <div class="container">
+    <p class="section-label">Credentials &amp; community</p>
+    <h2 class="section-title">What I bring</h2>
+
+    <div class="cred-grid">
+      <div class="cred-block">
+        <h3>Core skills</h3>
+        <ul class="plain-list">
+          <li>Detection engineering in Splunk and Defender XDR</li>
+          <li>MITRE ATT&amp;CK coverage and gap analysis</li>
+          <li>Threat hunting and incident response</li>
+          <li>Security automation with PowerShell</li>
+        </ul>
+      </div>
+
+      <div class="cred-block">
+        <h3>Certifications</h3>
+        <ul class="plain-list">
+          <li>CISSP · CCSP · SSCP <span class="muted">(ISC²)</span></li>
+          <li>AWS Solutions Architect – Associate</li>
+          <li>CySA+ · PenTest+ · Security+ · Network+ <span class="muted">(CompTIA)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="community-card">
+      <div>
+        <h3>Mentoring with <a href="https://vetsec.org" target="_blank" rel="noopener">VetSec ↗</a></h3>
+        <p>
+          I mentor military veterans making the move into cybersecurity through VetSec, helping them build
+          technical skills, navigate the industry and land their first roles. I'm proud of the work I've done
+          there and of what the VetSec community has built for veterans in cyber. If you're a vet making
+          the transition, reach out.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact ───────────────────────────────────────────────── -->
+<section id="contact" class="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="contact-lede">
+      Open to conversations about detection engineering and security operations roles.
+      LinkedIn is the best way to reach me.
     </p>
     <div class="cta-group">
-      <a href="/blog/" class="btn btn-primary">Read the Blog</a>
-      <a href="/work/" class="btn btn-outline">View My Work</a>
+      <a href="{{ site.author.linkedin }}" class="btn btn-primary" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+      <a href="{{ site.author.github }}" class="btn btn-outline" target="_blank" rel="noopener">See all repositories ↗</a>
     </div>
-  </div>
-</section>
-
-<!-- ─── About Snapshot ────────────────────────────────────────── -->
-<section class="about-snapshot">
-  <div class="container">
-    <h2>About</h2>
-    <p>
-      Detection engineer with 5+ years in federal and commercial SOC environments.
-      I build Splunk detection content mapped to adversary TTPs, develop PowerShell automation
-      to accelerate incident response, and hunt threats across large-scale log environments.
-      Currently supporting critical energy infrastructure at the federal level.
+    <p class="aside-note">
+      Away from the SIEM, I run a small photography business:
+      <a href="{{ site.author.photography }}" target="_blank" rel="noopener">maben.photography ↗</a>
     </p>
-    <div class="cred-strip">
-      <span class="badge">CISSP</span>
-      <span class="badge">CCSP</span>
-      <span class="badge">AWS SAA</span>
-      <span class="badge">CySA+</span>
-      <span class="badge">DoE Cleared</span>
-      <span class="badge">VetSec Mentor</span>
-    </div>
-  </div>
-</section>
-
-<!-- ─── Featured Posts ────────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <h2>Latest Posts</h2>
-      <a href="/blog/">All posts →</a>
-    </div>
-
-    <div class="post-grid">
-      {% assign recent_posts = site.posts | limit: 3 %}
-      {% if recent_posts.size > 0 %}
-        {% for post in recent_posts %}
-        <div class="post-card">
-          <span class="card-date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
-          {% if post.tags %}
-          <div class="card-tags">
-            {% for tag in post.tags limit: 3 %}
-            <span class="tag">{{ tag }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-          <a class="card-read-more" href="{{ post.url | relative_url }}">Read more →</a>
-        </div>
-        {% endfor %}
-      {% else %}
-        <!-- Placeholder cards — remove when real posts exist -->
-        <div class="post-card">
-          <span class="card-date coming-soon-label">Coming Soon</span>
-          <h3>Splunk Detection Walkthrough: Detecting Lateral Movement via PsExec</h3>
-          <p>A step-by-step breakdown of building a high-fidelity SPL search to detect PsExec-based lateral movement, including tuning notes and ATT&CK mapping.</p>
-          <div class="card-tags"><span class="tag">Splunk</span><span class="tag">MITRE ATT&CK</span><span class="tag">Lateral Movement</span></div>
-        </div>
-        <div class="post-card">
-          <span class="card-date coming-soon-label">Coming Soon</span>
-          <h3>MITRE ATT&CK Coverage Analysis: Where Most SOCs Have Gaps</h3>
-          <p>Breaking down the most commonly missed ATT&CK techniques in enterprise environments and what log sources you actually need to cover them.</p>
-          <div class="card-tags"><span class="tag">MITRE ATT&CK</span><span class="tag">Coverage</span><span class="tag">Detection Engineering</span></div>
-        </div>
-        <div class="post-card">
-          <span class="card-date coming-soon-label">Coming Soon</span>
-          <h3>PowerShell for IR: Cutting Triage Time from 20 Minutes to Under 5</h3>
-          <p>How I automated phishing and malware triage at a federal SOC using PowerShell, and the specific patterns that made the biggest time difference.</p>
-          <div class="card-tags"><span class="tag">PowerShell</span><span class="tag">Incident Response</span><span class="tag">Automation</span></div>
-        </div>
-      {% endif %}
-    </div>
   </div>
 </section>
