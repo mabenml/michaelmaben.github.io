@@ -8,6 +8,7 @@ redirect_from:
   - /blog/2026/04/27/welcome-to-the-blog/
 ---
 {% assign repo = site.author.detection_rules %}
+{% assign kev = site.author.kev_tracker %}
 
 <!-- ─── Hero ──────────────────────────────────────────────────── -->
 <section class="hero">
@@ -42,7 +43,7 @@ redirect_from:
 <!-- ─── Featured Project ──────────────────────────────────────── -->
 <section id="project">
   <div class="container">
-    <p class="section-label">Featured project</p>
+    <p class="section-label">Projects</p>
 
     <article class="project-card">
       <div class="project-head">
@@ -86,6 +87,51 @@ redirect_from:
         <li>MITRE ATT&amp;CK</li>
         <li>Sysmon</li>
         <li>YAML detection-as-code</li>
+      </ul>
+    </article>
+
+    <article class="project-card">
+      <div class="project-head">
+        <div>
+          <h2><a href="{{ kev }}" target="_blank" rel="noopener">Exploited CVE Tracker</a></h2>
+          <p class="project-path">kev.michaelmaben.com</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="{{ kev }}" target="_blank" rel="noopener">Open the tracker ↗</a>
+      </div>
+
+      <p class="project-summary">
+        A page for every CVE in the CISA Known Exploited Vulnerabilities catalog that answers the two questions
+        a defender asks first: how urgent is it, and how do I detect it? Each entry pairs urgency signals with links
+        to the public detection rules and exploits that reference the CVE, and the site rebuilds itself automatically
+        as the catalog changes.
+      </p>
+
+      <div class="project-grid">
+        <div class="project-item">
+          <h3>Urgency at a glance</h3>
+          <p>KEV due date, known ransomware use, CVSS, CISA SSVC decision points and a 90-day EPSS history on every CVE page.</p>
+        </div>
+        <div class="project-item">
+          <h3>Detection coverage</h3>
+          <p>Matches Sigma, Splunk, Elastic and Nuclei rules to each CVE, and shows which exploited vulnerabilities still have no public detection.</p>
+        </div>
+        <div class="project-item">
+          <h3>Always current</h3>
+          <p>Checks KEV every two hours and refreshes CVE, EPSS and NVD data daily. A failed run never publishes; the last good build stays up.</p>
+        </div>
+        <div class="project-item">
+          <h3>Feeds and API</h3>
+          <p>RSS and JSON feeds of new KEV entries and EPSS movers, plus a JSON record per CVE for use in other tooling.</p>
+        </div>
+      </div>
+
+      <ul class="tag-list" aria-label="Technologies">
+        <li>CISA KEV</li>
+        <li>EPSS</li>
+        <li>SSVC</li>
+        <li>Sigma</li>
+        <li>Astro</li>
+        <li>Cloudflare Pages</li>
       </ul>
     </article>
 

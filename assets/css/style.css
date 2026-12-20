@@ -175,6 +175,7 @@ section + section { border-top: 1px solid var(--border); }
 .project-head h2 { font-family: var(--mono); font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 500; letter-spacing: -.01em; }
 .project-head h2 a { color: var(--text); }
 .project-head h2 a:hover { color: var(--accent); }
+.project-card + .project-card { margin-top: 1.5rem; }
 .project-path { font-family: var(--mono); font-size: .8rem; color: var(--faint); margin-top: .3rem; }
 
 .project-summary { color: var(--muted); font-size: 1.05rem; max-width: 46rem; margin-bottom: 2rem; }
